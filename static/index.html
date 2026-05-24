@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线生词本</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 在线生词本</h1>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label">总词数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="masteredCount">0</div>
+                <div class="stat-label">已掌握</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="weekCount">0</div>
+                <div class="stat-label">本周新增</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="unmasteredCount">0</div>
+                <div class="stat-label">待学习</div>
+            </div>
+        </div>
+
+        <div class="review-section">
+            <h2>🎯 快速复习</h2>
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+                <div class="flashcard-inner" id="flashcardInner">
+                    <div class="flashcard-front">
+                        <div class="flashcard-word" id="reviewWord">点击开始复习</div>
+                        <div class="flashcard-hint">点击卡片查看释义</div>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="flashcard-meaning" id="reviewMeaning"></div>
+                        <div class="flashcard-example" id="reviewExample"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-actions">
+                <button class="btn btn-primary" onclick="getReviewWord()">下一个</button>
+                <button class="btn btn-success" onclick="markCurrentMastered()" id="markMasteredBtn" style="display:none;">标记已掌握</button>
+            </div>
+        </div>
+
+        <div class="add-section">
+            <h2>➕ 添加生词</h2>
+            <form id="addForm" class="add-form">
+                <div class="form-row">
+                    <input type="text" id="wordInput" placeholder="单词" required>
+                    <input type="text" id="meaningInput" placeholder="中文释义" required>
+                </div>
+                <input type="text" id="exampleInput" placeholder="例句（可选）">
+                <button type="submit" class="btn btn-primary">添加</button>
+            </form>
+        </div>
+
+        <div class="list-section">
+            <div class="list-header">
+                <h2>📋 单词列表</h2>
+                <div class="list-controls">
+                    <input type="text" id="searchInput" placeholder="搜索单词或释义..." oninput="searchWords()">
+                    <label class="checkbox">
+                        <input type="checkbox" id="showMastered" onchange="toggleMastered()">
+                        显示已掌握
+                    </label>
+                </div>
+            </div>
+            <div class="word-list" id="wordList"></div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
